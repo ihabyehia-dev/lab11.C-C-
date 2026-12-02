@@ -47,11 +47,13 @@ void printMenu(void) {
 }
 
 int getMenuChoice(void) {
-    int choice;
+    char line[64], choice, extra;
     printf("Enter choice: ");
-    scanf("%d", &choice);
-    while(getchar() != '\n');
-    return choice;
+    if (!fgets(line, sizeof line, stdin)) return 4;
+    if (sscanf(line, " %c %c", &choice, &extra) != 1 || choice < '1' || choice > '4') {
+        return 0;
+    }
+    return choice - '0';
 }
 
 int nameEqualsIgnoreCase(const char *a, const char *b) {
@@ -66,7 +68,7 @@ void searchName(struct BabyRecord female[], int femaleCount,
                 struct BabyRecord male[], int maleCount) {
     char search[MAX_NAME_LEN];
     printf("Enter name to search: ");
-    fgets(search, MAX_NAME_LEN, stdin);
+    if (!fgets(search, MAX_NAME_LEN, stdin)) return;
     search[strcspn(search, "\n")] = 0;
 
     int found = 0;

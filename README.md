@@ -1,18 +1,17 @@
 # C Project - Baby Name Data Explorer
 
-A menu-based C application that reads baby-name data from two CSV files and provides simple statistics.
+A menu-based C prototype for a baby-name data exercise. The current demo loads four example records from the source code.
 
 ## Features
-- Search for a name in the supplied datasets
-- Show the top five names
-- Display a text-based histogram
-- Write combined results to `combined.txt`
+- Search the example records case-insensitively
+- Export the example records to `combined.txt` on exit
+- The top-five and histogram menu entries are placeholders for the statistics exercises
 
 ## Files
 - `project.h`, `project.c`, `projectmain.c` - program source
-- `femalebabynames.csv`, `malebabynames.csv` - input datasets
+- `femalebabynames.csv`, `malebabynames.csv` - datasets supplied for the CSV-loading exercise
 - `combined.txt` - example output
-- `project.yml` - GitHub Actions workflow
+- `project.yml` - course workflow template
 
 ## Compile and run
 ```bash
@@ -20,4 +19,4 @@ gcc -Wall -Wextra project.c projectmain.c -o baby-names
 ./baby-names
 ```
 
-Run from the repository directory so the program can find the CSV files. The program uses a fixed record capacity defined in `project.h`. This is an educational console application, not a live data source.
+The program writes its output in the working directory. Run it from a temporary directory to keep the checked-in example output intact.
